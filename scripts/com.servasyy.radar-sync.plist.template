@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Replace __HOME__ and __RADAR_DIR__ with XML-escaped absolute paths before installation.
+     Create __HOME__/Library/Logs first; this template is NOT installed by the implementation. -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.servasyy.radar-sync</string>
+  <key>ProgramArguments</key><array>
+    <string>/opt/homebrew/bin/node</string>
+    <string>__RADAR_DIR__/scripts/radar-sync-cron.mjs</string>
+  </array>
+  <key>WorkingDirectory</key><string>__RADAR_DIR__</string>
+  <key>StartInterval</key><integer>3600</integer>
+  <key>RunAtLoad</key><false/>
+  <key>StandardOutPath</key><string>__HOME__/Library/Logs/radar-sync.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Library/Logs/radar-sync.log</string>
+</dict></plist>

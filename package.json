@@ -1,0 +1,47 @@
+{
+  "name": "wechat-radar",
+  "version": "0.1.0",
+  "private": false,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "db:backup": "node scripts/backup-cockpit-db.mjs",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "pnpm exec tsx lib/safe-url.test.ts && pnpm exec tsx lib/lab-trends.test.ts && pnpm exec tsx lib/decrypt.test.ts && node scripts/run-setup-defense-test.cjs && node --import tsx --test lib/topics-build-route.test.ts lib/model-selection.test.ts lib/source-relay.test.ts",
+    "demo:seed": "node scripts/seed_demo.cjs"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3"
+    ]
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.10.0",
+    "echarts": "^6.1.0",
+    "echarts-for-react": "^3.0.6",
+    "lucide-react": "^1.16.0",
+    "next": "16.2.6",
+    "next-themes": "^0.4.6",
+    "node-cache": "^5.1.2",
+    "p-limit": "^7.3.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20",
+    "@types/node-cache": "^4.2.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  },
+  "description": "Local-first WeChat group intelligence dashboard",
+  "license": "MIT"
+}
